@@ -12,9 +12,6 @@
 */
 namespace SimVisualizer
 {
-    const glm::vec3 upVector(0.0f, 1.0f, 0.0f);
-    const glm::vec3 zeroVector(0.0f, 0.0f, 0.0f);
-
     /**
     * Initializes freeglut and ImGUI with all necessary parameters.
     */
@@ -48,6 +45,12 @@ namespace SimVisualizer
     * Updates the camera's position and matrices based on the current user inputs.
     */
     void updateCamera();
+
+    /**
+    * If the camera is in orbit navigation mode, this function resets its target to the origin.
+    * Cancles selection of the selected wasp because the camera would refocus on it otherwise.
+    */
+    void centerCamera();
 
     /**
     * Jumps the camera close to and turns it to look at the given position.

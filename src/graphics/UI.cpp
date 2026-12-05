@@ -362,12 +362,24 @@ namespace UI
         {
             Camera camera = SimVisualizer::getCamera();
 
+            ImGui::Text("NavigationMode:");
+            const int MODES = 2;
+            const static char* NAVIGATION_MODE_STRING_NAMES[MODES] = 
+            {
+                "WALK", "ORBIT"
+            };
+            int current = static_cast<int>(uiState.cameraNavigation);
+            bool changed = ImGui::Combo(" ", &current, NAVIGATION_MODE_STRING_NAMES, MODES);
+            if (changed) { uiState.cameraNavigation = static_cast<CameraSettings::NavigationMode>(current); }
+
+            ImGui::Separator();
+
             if (ImGui::CollapsingHeader("Position", ImGuiTreeNodeFlags_DefaultOpen))
             {
                 _drawVectorTable(camera.position, "CameraPositionTable");
             }
 
-            if (ImGui::CollapsingHeader("Viewing Vector", ImGuiTreeNodeFlags_DefaultOpen))
+            if (ImGui::CollapsingHeader("Viewing Vector"))
             {
                 _drawVectorTable(camera.direction, "CameraViewingVectorTable");
             }

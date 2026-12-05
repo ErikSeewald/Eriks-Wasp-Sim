@@ -61,6 +61,8 @@ namespace SimVisualizer
         glutSpecialUpFunc(KeyboardHandler::specialKeyUp);
 
         glutMouseFunc(MouseHandler::mouseClick);
+        glutMotionFunc(MouseHandler::mouseMotion);
+        glutMouseWheelFunc(MouseHandler::mouseWheel);
 
         glutDisplayFunc(SimVisualizer::render);
         glutReshapeFunc(SimVisualizer::reshape);
@@ -142,18 +144,23 @@ namespace SimVisualizer
     */
     void updateCamera()
     {
-        KeyboardHandler::updateCamera(&camera);
+        UI::UI_STATE* uiState = UI::getUIState();
 
-        camera.direction = glm::vec3(
-            cos(camera.yawRad) * cos(camera.pitchRad),
-            sin(camera.pitchRad),
-            sin(camera.yawRad) * cos(camera.pitchRad)
-        );
+        switch (uiState->cameraNavigation)
+        {
+            case CameraSettings::NavigationMode::WALK:
+                KeyboardHandler::updateCamera(&camera);
+                break;
+
+            case CameraSettings::NavigationMode::ORBIT:
+                MouseHandler::updateOrbitCamera(&camera);
+                break;
+        }
 
         camera.view = glm::lookAt(
             camera.position,
             camera.position + camera.direction,
-            upVector
+            CameraSettings::UP_VECTOR
         );
 
         camera.projection = glm::perspective(
@@ -162,6 +169,19 @@ namespace SimVisualizer
             CameraSettings::NEAR_CLIP,
             CameraSettings::FAR_CLIP
         );
+    }
+
+    /**
+    * If the camera is in orbit navigation mode, this function resets its target to the origin.
+    * Cancles selection of the selected wasp because the camera would refocus on it otherwise.
+    */
+    void centerCamera()
+    {
+        UI::UI_STATE* uiState = UI::getUIState();
+        if (uiState->cameraNavigation != CameraSettings::NavigationMode::ORBIT) { return; }
+
+        uiState->selectedWasp = nullptr;
+        camera.orbitTarget = CameraSettings::ZERO_VECTOR;
     }
 
     /**

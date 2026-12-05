@@ -2,6 +2,7 @@
 
 #include "Wasp.h"
 #include "Contracts.h"
+#include "Camera.h"
 #include "RenderMode.h"
 #include <string>
 
@@ -27,6 +28,7 @@ namespace UI
 		bool drawSelectedWaspSwarmContract = false;
 		bool drawGrid = true;
 		bool isPaused = false;
+		CameraSettings::NavigationMode cameraNavigation = CameraSettings::NavigationMode::WALK;
 		RenderMode::WaspRenderMode waspRenderMode = RenderMode::WaspRenderMode::RandomOranges;
 		Contracts::Contract* selectedContract;
 	};

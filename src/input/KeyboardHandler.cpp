@@ -2,6 +2,8 @@
 #include "SimVisualizer.h"
 #include "UI.h"
 
+   #include <iostream>
+
 namespace KeyboardHandler
 {
     bool keyStates[256];
@@ -65,6 +67,12 @@ namespace KeyboardHandler
         {
             camera->yawRad += radAngleSpeed;
         }
+
+        camera->direction = glm::vec3(
+            cos(camera->yawRad) * cos(camera->pitchRad),
+            sin(camera->pitchRad),
+            sin(camera->yawRad) * cos(camera->pitchRad)
+        );
     }
 
 
@@ -75,9 +83,25 @@ namespace KeyboardHandler
     {
         key = std::tolower(key);
 
+        UI::UI_STATE* uiState = UI::getUIState();
+
         if (key == 'p')
         {
-            UI::getUIState()->isPaused = !UI::getUIState()->isPaused;
+            uiState->isPaused = !uiState->isPaused;
+        }
+
+        if (key == 'n')
+        {
+            if (uiState->cameraNavigation == CameraSettings::NavigationMode::WALK)
+            { uiState->cameraNavigation = CameraSettings::NavigationMode::ORBIT; }
+
+            else if (uiState->cameraNavigation == CameraSettings::NavigationMode::ORBIT)
+            { uiState->cameraNavigation = CameraSettings::NavigationMode::WALK; }
+        }
+
+        if (key == 'c')
+        {
+            SimVisualizer::centerCamera();
         }
 
         keyStates[key] = true;

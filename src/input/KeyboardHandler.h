@@ -15,7 +15,6 @@ namespace KeyboardHandler
     */
     void updateCamera(Camera* camera);
 
-
     /**
     * Handles all GLUT keyboard down events.
     */
