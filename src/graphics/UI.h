@@ -28,7 +28,7 @@ namespace UI
 		bool drawSelectedWaspSwarmContract = false;
 		bool drawGrid = true;
 		bool isPaused = false;
-		CameraSettings::NavigationMode cameraNavigation = CameraSettings::NavigationMode::WALK;
+		CameraSettings::NavigationMode cameraNavigation = CameraSettings::NavigationMode::FLY;
 		RenderMode::WaspRenderMode waspRenderMode = RenderMode::WaspRenderMode::RandomOranges;
 		Contracts::Contract* selectedContract;
 	};

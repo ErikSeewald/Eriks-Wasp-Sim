@@ -148,7 +148,7 @@ namespace SimVisualizer
 
         switch (uiState->cameraNavigation)
         {
-            case CameraSettings::NavigationMode::WALK:
+            case CameraSettings::NavigationMode::FLY:
                 KeyboardHandler::updateCamera(&camera);
                 break;
 
@@ -172,16 +172,17 @@ namespace SimVisualizer
     }
 
     /**
-    * If the camera is in orbit navigation mode, this function resets its target to the origin.
-    * Cancles selection of the selected wasp because the camera would refocus on it otherwise.
+    * If the camera is in orbit navigation mode, this function either
+    * - resets the orbit target to the origin if no wasp is selected
+    * - or sets it to the current position of the selected wasp (once, does not follow it)
     */
     void centerCamera()
     {
         UI::UI_STATE* uiState = UI::getUIState();
         if (uiState->cameraNavigation != CameraSettings::NavigationMode::ORBIT) { return; }
 
-        uiState->selectedWasp = nullptr;
-        camera.orbitTarget = CameraSettings::ZERO_VECTOR;
+        if (uiState->selectedWasp != nullptr) { camera.orbitTarget = uiState->selectedWasp->position; }
+        else { camera.orbitTarget = CameraSettings::ZERO_VECTOR; }
     }
 
     /**

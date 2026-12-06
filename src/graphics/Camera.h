@@ -14,12 +14,12 @@ struct Camera
 	glm::mat4 projection;
 	glm::mat4 view;
 
-	float pitchRad = -0.53f;
+	float pitchRad = -0.4f;
 	float yawRad = -2.35f;
 
 	// Only for orbit mode
 	glm::vec3 orbitTarget = glm::vec3(0.0);
-	float orbitDistance = 30.0f;
+	float orbitDistance = 4.0f;
 };
 
 /**
@@ -41,7 +41,7 @@ namespace CameraSettings
     */
     enum class NavigationMode
     {
-		WALK, // Movement via WASD and arrow keys
+		FLY, // Movement via WASD and arrow keys
 		ORBIT // Movement and rotation around a target via mouse
 	};
 }

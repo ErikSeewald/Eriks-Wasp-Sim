@@ -92,11 +92,11 @@ namespace KeyboardHandler
 
         if (key == 'n')
         {
-            if (uiState->cameraNavigation == CameraSettings::NavigationMode::WALK)
+            if (uiState->cameraNavigation == CameraSettings::NavigationMode::FLY)
             { uiState->cameraNavigation = CameraSettings::NavigationMode::ORBIT; }
 
             else if (uiState->cameraNavigation == CameraSettings::NavigationMode::ORBIT)
-            { uiState->cameraNavigation = CameraSettings::NavigationMode::WALK; }
+            { uiState->cameraNavigation = CameraSettings::NavigationMode::FLY; }
         }
 
         if (key == 'c')

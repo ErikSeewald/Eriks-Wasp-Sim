@@ -95,13 +95,8 @@ namespace MouseHandler
         // PAN 
         if (shiftDown)
         {
-            // Only try panning if no wasp is selected. 
-            // Otherwise panning messes with the camera trying to follow the wasp.
-            if (UI::getUIState()->selectedWasp == nullptr)
-            {
-                orbitPanDeltaX += dx;
-                orbitPanDeltaY += dy;
-            }
+            orbitPanDeltaX += dx;
+            orbitPanDeltaY += dy;
         }
 
         // ROTATE
@@ -129,6 +124,9 @@ namespace MouseHandler
         const float mouseSensitivity = 0.005f;
         camera->yawRad += orbitMouseDeltaX * mouseSensitivity;
         camera->pitchRad -= orbitMouseDeltaY * mouseSensitivity;
+        
+        // Clamp pitch to prevent flipping
+        camera->pitchRad = glm::clamp(camera->pitchRad, -1.55f, 1.55f);
 
         const float zoomFactor = 0.9f;
         if (orbitZoomDelta != 0.0f)
@@ -139,19 +137,12 @@ namespace MouseHandler
         // Prevent zooming too close or too far
         camera->orbitDistance = glm::clamp(camera->orbitDistance, 0.1f, 800.0f);
 
-        // Clamp pitch to prevent flipping
-        camera->pitchRad = glm::clamp(camera->pitchRad, -1.55f, 1.55f);
-
         // Direction from camera toward the target
         camera->direction = glm::vec3(
             cos(camera->yawRad) * cos(camera->pitchRad),
             sin(camera->pitchRad),
             sin(camera->yawRad) * cos(camera->pitchRad)
         );
-
-        // Override target with selected wasp position if available
-        Wasp* selectedWasp = UI::getUIState()->selectedWasp;
-        camera->orbitTarget = selectedWasp == nullptr ? camera->orbitTarget : selectedWasp->position;
 
         // Pan target in camera space using camera-local right and up vectors
         glm::vec3 cameraRight = glm::normalize(glm::cross(camera->direction, CameraSettings::UP_VECTOR));

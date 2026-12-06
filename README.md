@@ -110,9 +110,20 @@ By using the 'element' command (e.g., ```element position```) you can print that
 
 ## Controls
 #### Movement
-- Use [W,A,S,D] to move
-- Hold SPACE to move more slowly.
-- Use the arrow keys to rotate the camera.
+There exist two different navigation modes for the camera:
+1. **FLY** *(default)*
+   - Use [W,A,S,D] to move
+   - Hold SPACE to move more slowly.
+   - Use the arrow keys to rotate the camera.
+2. **ORBIT**
+   - Hold the middle mouse button and move the mouse to rotate around an orbit target
+   - Hold shift while holding the middle mouse button to pan the camera instead of rotating (this moves the orbit target)
+   - Use the mouse wheel to zoom in or out
+   - Press 'c' to recenter the orbit target around either
+      - the coordinate origin if no wasp is selected
+      - the selected wasp's current position (one-time, does not follow the wasp)
+
+- Press 'n' or use the drop-down menu in the camera GUI switch between navigation modes.
 
 ## UI
 - Use your mouse to interact with, and optionally move/scale, the GUI

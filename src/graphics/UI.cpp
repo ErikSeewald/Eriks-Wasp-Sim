@@ -366,7 +366,7 @@ namespace UI
             const int MODES = 2;
             const static char* NAVIGATION_MODE_STRING_NAMES[MODES] = 
             {
-                "WALK", "ORBIT"
+                "FLY", "ORBIT"
             };
             int current = static_cast<int>(uiState.cameraNavigation);
             bool changed = ImGui::Combo(" ", &current, NAVIGATION_MODE_STRING_NAMES, MODES);

@@ -47,8 +47,9 @@ namespace SimVisualizer
     void updateCamera();
 
     /**
-    * If the camera is in orbit navigation mode, this function resets its target to the origin.
-    * Cancles selection of the selected wasp because the camera would refocus on it otherwise.
+    * If the camera is in orbit navigation mode, this function either
+    * - resets the orbit target to the origin if no wasp is selected
+    * - or sets it to the current position of the selected wasp (once, does not follow it)
     */
     void centerCamera();
 
