@@ -170,7 +170,7 @@ Near the top right of the screen, there is the performance window. It displays t
 - **Undeleted contracts**: The number of contracts that have been scheduled for deletion but still remain in memory.
 
 #### Camera-window
-On the right side of the screen, there is the camera window. It displays the current position and viewing vector of the camera.
+On the right side of the screen, there is the camera window. It displays the current position and viewing vector of the camera along with drop-down menu for selecting the navigation mode (see [movement controls](#movement)).
 
 #### Options-window
 On the right side of the screen, there is the options window. It displays the following settings:
